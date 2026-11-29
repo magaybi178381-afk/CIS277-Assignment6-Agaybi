@@ -18,7 +18,7 @@ public:
 private:
     using Entry = std::pair<unsigned, std::string>;
     std::vector<std::vector<Entry>> buckets_;  
-    std::size_t entryCount_ = 0;              
+    std::size_t entryCount_ = 0;               
 
     std::size_t bucketIndex(unsigned key) const;
 };
