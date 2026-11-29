@@ -39,5 +39,34 @@ int main() {
     check("empty: find missing", !empty.find(5).has_value());
     check("empty: erase missing false, size 0", !empty.erase(5) && empty.size() == 0);
 
-   
+    RoomDictionary t(3);
+    t.put(2, "Two"); t.put(5, "Five"); t.put(8, "Eight");
+    check("3 buckets: bucketCount 3, size 3", t.bucketCount() == 3 && t.size() == 3);
+    check("3 buckets: erase middle key 5", t.erase(5) && t.size() == 2);
+    check("3 buckets: 2 and 8 remain", is(t.find(2), "Two") && is(t.find(8), "Eight"));
+    check("3 buckets: 5 gone", !t.find(5).has_value());
+    check("3 buckets: bucketCount still 3", t.bucketCount() == 3);
+
+    RoomDictionary z;
+    check("key 0: put true", z.put(0, "Zero"));
+    check("key 0: find", is(z.find(0), "Zero"));
+    check("empty value: put true", z.put(14, ""));
+    auto ev = z.find(14);
+    check("empty value: found, not nullopt", ev.has_value() && ev->empty());
+    check("empty value: absent key differs", !z.find(21).has_value());
+    check("key 0 and 14 coexist (same bucket), size 2", z.size() == 2);
+
+    RoomDictionary one(1);
+    bool p1 = one.put(1, "A"), p2 = one.put(2, "B"), p3 = one.put(3, "C");
+    check("own: 1 bucket, three puts true, size 3", p1 && p2 && p3 && one.size() == 3);
+    check("own: erase first in chain", one.erase(1) && one.size() == 2);
+    check("own: 2 and 3 remain", is(one.find(2), "B") && is(one.find(3), "C"));
+    check("own: 1 can be reinserted", one.put(1, "D") && is(one.find(1), "D") && one.size() == 3);
+
+    RoomDictionary x, y;
+    x.put(1, "X");
+    check("own: objects independent", !y.find(1).has_value() && y.size() == 0 && x.size() == 1);
+
+    std::cout << (total - failures) << "/" << total << " passed\n";
+    return failures == 0 ? 0 : 1;
 }
