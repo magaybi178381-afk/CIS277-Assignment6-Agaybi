@@ -7,7 +7,7 @@ namespace {
 void show(const std::string& label, const std::optional<std::string>& v) {
     std::cout << "  " << label << ": " << (v ? *v : "(no value)") << "\n";
 }
-}  // namespace
+}
 
 int main() {
     RoomDictionary dir;
